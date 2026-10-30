@@ -8,14 +8,16 @@ import java.util.*;
 public class Movie extends Frame implements ActionListener{
 	
 	// movie select
-	Panel p_ms, p_ms_1, p_ms_under , p_mi;  // ms movie select ÀÇ ¾àÀÚ , mi movie information ÀÇ ¾àÀÚ
-	Button bt_ms_b;                // b backÀÇ ¾àÀÚ
+	Panel p_ms, p_ms_1, p_ms_under , p_mi;  // ms movie select ì˜ ì•½ì , mi movie information ì˜ ì•½ì
+	Button bt_ms_b;                // b backì˜ ì•½ì
 	
 	ArrayList<Button> bt_ms = new ArrayList<>();
 
 	// movie schedule
-	Panel  p_mi_b, p_mi_fl, p_mi_sc,p_mi_t; // fl flowÀÇ ¾àÀÚ , sc selectÀÇ ¾àÀÚ , t timeÀÇ ¾àÀÚ
-	Button  bt_mi_b, bt_mi_h;     // h homeÀÇ ¾àÀÚ
+	Panel  p_mi_b, p_mi_fl, p_mi_sc,p_mi_t; // fl flowì˜ ì•½ì , sc selectì˜ ì•½ì , t timeì˜ ì•½ì
+	Button  bt_mi_b, bt_mi_h, bt_mi_1;     // h homeì˜ ì•½ì 1ì€ ì•¡ì…˜ë¦¬ìŠ¤ë„ˆ ë„£ì„ë ¤ê³  ë§Œë“ ì• 
+	
+	ArrayList<Button> bt_mi_list = new ArrayList<>();
 	
 	int screen_id = 0;
 	
@@ -25,7 +27,7 @@ public class Movie extends Frame implements ActionListener{
 		p_ms_1= new Panel(new GridLayout(3, 5, 10, 10));
 		p_ms_under = new Panel(new BorderLayout(10 , 10));
 		
-		this.add(p_ms);       // Ã¹È­¸é
+		this.add(p_ms);       // ì²«í™”ë©´
 		try {
 			Class.forName("oracle.jdbc.driver.OracleDriver");
 			String url = "jdbc:oracle:thin:@localhost:1521:xe";
@@ -50,15 +52,15 @@ public class Movie extends Frame implements ActionListener{
 			conn.close();
 			
 		} catch (ClassNotFoundException e1) {
-			System.out.println("DB¿¬°á½ÇÆĞ");
+			System.out.println("DBì—°ê²°ì‹¤íŒ¨");
 			e1.printStackTrace();
 		} catch (SQLException e1) {
-			System.out.println("µî·Ï½ÇÆĞ");
+			System.out.println("ë“±ë¡ì‹¤íŒ¨");
 		}
 	
-		p_ms.add(p_ms_1); // Áß°£
+		p_ms.add(p_ms_1); // ì¤‘ê°„
 		
-		bt_ms_b = new Button("µÚ·Î°¡±â"); // ÇÏ´Ü
+		bt_ms_b = new Button("ë’¤ë¡œê°€ê¸°"); // í•˜ë‹¨
 		p_ms.add(p_ms_under, "South");
 		p_ms_under.add(bt_ms_b, "West");
 	
@@ -69,21 +71,22 @@ public class Movie extends Frame implements ActionListener{
 		p_mi=new Panel(new BorderLayout());
 		p_mi_fl=new Panel(new GridLayout(4,1,10,10));
 		p_mi_b= new Panel(new BorderLayout(10, 10));
+		bt_mi_list.clear();
 		
 		p_mi.add(p_mi_fl);
 		p_mi.add(p_mi_b, "South");
 		
-		bt_mi_b = new Button("µÚ·Î°¡±â");
-		bt_mi_h = new Button("Ã³À½À¸·Î");
+		bt_mi_b = new Button("ë’¤ë¡œê°€ê¸°");
+		bt_mi_h = new Button("ì²˜ìŒìœ¼ë¡œ");
 		try {
 			Class.forName("oracle.jdbc.driver.OracleDriver");
-		// ÀÚ¹Ù ¿¬°á
+		// ìë°” ì—°ê²°
 		String url = "jdbc:oracle:thin:@localhost:1521:xe";
 		String user = "scott";
 		String pwd = "1234";
 		Connection conn = DriverManager.getConnection(url, user, pwd);
-		// ºñÁö´Ï½º·ÎÁ÷ ±¸Çö
-		// ÆĞ³Î »ı¼º¹× À§Ä¡
+		// ë¹„ì§€ë‹ˆìŠ¤ë¡œì§ êµ¬í˜„
+		// íŒ¨ë„ ìƒì„±ë° ìœ„ì¹˜
 		
 		String sql ="select sc.screen_id, sc.screen_num, sc.total_seats, " +
 	             "sch.schedule_id, sch.show_start_time, sch.show_end_time, " +
@@ -100,23 +103,27 @@ public class Movie extends Frame implements ActionListener{
 		ps.setInt(1, movie_id);
 		ResultSet rs = ps.executeQuery();
 
-		int prevScreen = -1;        //ÁøÀüÇà¿¡¼­ Ã³¸®ÇÑ °ü¹øÈ£ 
+		int prevScreen = -1;        //ì§„ì „í–‰ì—ì„œ ì²˜ë¦¬í•œ ê´€ë²ˆí˜¸ 
 		while(rs.next()) {                        
-		    int sid = rs.getInt("screen_id");              // Áö±İ ÀĞÀº ÇàÀÇ °ü ¹øÈ£
-		    if (sid != prevScreen) {                       // °üÀÌ ¹Ù²ğ ¶§¸¸
+		    int sid = rs.getInt("screen_id");              // ì§€ê¸ˆ ì½ì€ í–‰ì˜ ê´€ ë²ˆí˜¸
+		    if (sid != prevScreen) {                       // ê´€ì´ ë°”ë€” ë•Œë§Œ
 		    	p_mi_sc = new Panel(new BorderLayout());
 		    	p_mi_sc.add(new Label(rs.getString("screen_num"), Label.LEFT), "North");
 
-		    	p_mi_t = new Panel(new GridLayout(1,0,10,10));
+		    	p_mi_t = new Panel(new GridLayout(1,0,10,10)); 
 		    	    p_mi_sc.add(p_mi_t,"West");
-
 		    	    p_mi_fl.add(p_mi_sc);
-		    	    prevScreen = sid;
+		    	    prevScreen = sid;      // ì˜í™” ì¼ì • 
 		    }
-
-		    p_mi_t.add(new Button(rs.getString("show_start_time")
+    	    	 
+    	    bt_mi_1 = new Button(rs.getString("show_start_time")
 		            + " ~ " + rs.getString("show_end_time")
-		            + rs.getString("total_seats")));  // ½Ã°£ ¹öÆ°
+		            + rs.getString("total_seats")); 
+    	    bt_mi_1.setActionCommand(String.valueOf(rs.getInt("schedule_id")));
+    	    bt_mi_list.add(bt_mi_1);
+		    p_mi_t.add(bt_mi_1);  // ì‹œê°„ ë²„íŠ¼
+		    bt_mi_1.addActionListener(this);
+		       
 		}											
 
 		rs.close();
@@ -129,7 +136,7 @@ public class Movie extends Frame implements ActionListener{
 			e.printStackTrace();
 		}
 		
-		//ÇÏ´Ü
+		//í•˜ë‹¨
 		p_mi_b.add(bt_mi_b, "West");
 		p_mi_b.add(bt_mi_h, "East");
 		
@@ -147,7 +154,15 @@ public class Movie extends Frame implements ActionListener{
 			this.add(p_mi);
 			this.validate();}
 		}
-	
+		
+		for (Button b : bt_mi_list) { // bt_mi_listì— ë“¤ì–´ìˆëŠ” ë²„íŠ¼ë“¤ í•˜ë‚˜ì”© bì— êº¼ë‚´ì„œ ë°˜ë³µ
+		    if (obj == b) {
+		        int schedule_id = Integer.parseInt(e.getActionCommand());
+		        System.out.println("ì„ íƒí•œ ìŠ¤ì¼€ì¤„: " + schedule_id);   // ì¼ë‹¨ í™•ì¸ìš©
+		    }
+		}
+		
+		
 	}
 
 	@Override
@@ -162,5 +177,4 @@ public class Movie extends Frame implements ActionListener{
 		mv.setVisible(true);
 
 	}
-
 }
