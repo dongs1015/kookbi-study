@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+ </head>
+ <body>
+  <h1>다양한 입력컴포넌트 테스트하기</h1>
+  <form name="fm" action="http://google.com" method="post"> <!-- get방식도 있음 -->
+  <fieldset>
+	<legend>주요정보</legend>
+  <label>
+  이름 : <input type="text" name="username" size="45" maxlength="9" text="hello">
+  </label><br>
+  <label for="userpwd"> 비밀번호 : </label><input type="password" name="userpwd" id="userpwd"><br>
+  </fieldset>
+  성별 : <input type="radio" name="se1" value="남자">남자
+		<input type="radio" name="se2" value="여자" checked>여자
+		<input type="radio" name="se3" value="트렌스">트렌스 <br>
+  취미 : <input type="checkbox" name="cbs" value="공부">공부
+		<input type="checkbox" name="cbs" value="게임">게임
+		<input type="checkbox" name="cbs" value="운동">운동
+		<input type="checkbox" name="cbs" value="잠자기">잠자기
+		<input type="checkbox" name="cbs" value="자전거">자전거<br>
+  직업 : <select name="job" size="4" multiple>
+			<option value="회사원">회사원</option>
+			<option value="군인">군인</option>
+			<option value="학생">학생</option>
+			<option value="프리랜서">프리랜서</option>
+			<option value="자영업">자영업</option>
+			<option value="전업주부">전업주부</option>
+		</select>
+  자기소개<br>
+  <textarea name="myprofile" cols="45" rows="6">안녕하세요</textarea> <br>
+  사진 : <input type="file" name="myphoto"> <br>
+  
+  <input type="submit" value="데이터전달하기">
+  <input type="reset" value="폼 초기화하기">
+  <input type="button" value="더미버튼">
+  </form>
+ </body>
+</html>
