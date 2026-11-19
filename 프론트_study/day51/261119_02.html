@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <style>
+  b,i{                            /*태그선택자*/
+	color:blue;/*속성:속성값;*/
+	font-family:'궁서'; 
+	font-size:20px;
+  }
+  
+  u{
+	color:green;
+	font-size:30px;
+  }
+  
+  .t1{                    /*클래스 선택자*/
+	font-family:'궁서';
+	font-size:12px;
+	font-weight:bold;
+	background:#9900ff;
+  }
+  
+  .t2{
+	font-size:bold;
+	font-weight:12px;
+	color:blue;
+  }
+  </style>
+ </head>
+ <body>
+  <b>이것은 스타일 적용테스트</b><br>
+  <i>이것은 스타일 적용테스트</i><br>
+  <u>이것은 스타일 적용테스트</u><br>
+  <hr>
+  
+  <div class="t1">이것은 스타일 적용테스트</div>
+  <div class="t2">이것은 스타일 적용테스트</div>
+  <span class="t1">이것은 스타일 적용테스트</span>
+  <span class="t2">이것은 스타일 적용테스트</span>
+  <hr>
+  
+  <table>
+	<tr>
+		<td class="t1">이름</td>
+		<td class="t2">홍길동</td>
+	</tr>
+	<tr>
+		<td class="t1">전화번호</td>
+		<td class="t2">010-1234-5678</td>
+	</tr>
+	<tr>
+		<td class="t1">주소</td>
+		<td class="t2">서울시 서대문구 어쩌구</td>
+	</tr>
+  </table>
+ </body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <style>
+  #layer1{
+	font-size:35px;
+	font-weight:bold;
+	font-family:'궁서';
+	color:red;
+	position:absolute; /*태그를 독립화? 시킴*/
+	left:250px;
+	top:150px;
+	z-index:5;
+  }
+  </style>
+ </head>
+ <body>
+	<div id="layer1">자바 웹개발자 육성과정</div>
+	<div id="layer2" style="font-size:35px;font-weight:bold;font-family:'궁서';color:blue;
+	position:absolute; left:255px; top:155px;z-index:-5;">
+	자바 웹개발자 육성과정</div> <!--인라인 적용방식 문장에 태그를 넣는건데 너무 길어짐 현재는 지양함-->
+ </body>
+</html>

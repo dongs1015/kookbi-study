@@ -1,0 +1,16 @@
+ a:link{/*열어보지않은 링크*/
+	color:black;
+	font-size:20px;
+	text-decoration:none;
+  }
+  a:visited{/*열어본 링크*/
+	color:black;
+	font-size:20px;
+	text-decoration:none;
+  }
+  a:hover{
+	color:yellow;
+	font-sizez:24px;
+	text-decoration:underline;
+  }
+  

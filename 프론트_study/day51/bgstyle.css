@@ -1,0 +1,9 @@
+body{
+	/*background:pink;*/
+	/*background-color:yellow;  배경색 변경, 새속성은 -로 시작함*/
+	background-image:url('pebi.jpg');
+	background-repeat:repeat-y;
+	/*repeat | repeat-x | repeat-y | no-repeat*/
+	background-position:100px 150px;
+	background-attachment:fixed;  /*배경 고정*/
+  }
