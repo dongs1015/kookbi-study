@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+	function result(name,kor,eng,math){
+		var name = document.fm.name.value;
+		var kor = document.fm.kor.value;
+		kor=parseInt(kor)
+		var eng = document.fm.eng.value;
+		eng=parseInt(eng)
+		var math = document.fm.math.value;
+		math=parseInt(math)
+		var sum = kor+eng+math;
+		var avg = sum/3;
+		if(avg>=90&&avg<=100){
+			var grade = "A"; 
+		}else if(avg<90&&avg>=80){
+			var grade = "B";
+		}else if(avg<80&&avg>=70){
+			var grade = "C";
+		}else if(avg<70 &&avg>=60){
+			var garde = "D";	
+		}else{
+			var grade = "F";	
+		}
+		
+		if((kor >= 40 && eng >= 40 && math >= 40 )&&avg>=50){
+			var res = "합격";
+		}else{
+			var res = "불합격";
+		}
+		
+		window.alert("[시험결과]\n수험자:"+name+"\n총점:"+sum+"점\n평균:"+avg+"점\n등급:"+grade+"\n합격결과:"+res+"")
+	}
+  </script>
+ </head>
+ <body>
+  <h1>시험 결과 프로그램</h1>
+  <form name="fm">
+	<label>시험결과</label> <br>
+	<label>이름:</label> <input type="text" name="name"> <br>
+	<label>국어:</label> <input type="text" name="kor"> <br>
+	<label>영어:</label> <input type="text" name="eng"> <br>
+	<label>수학:</label> <input type="text" name="math"> <br>
+	<input type="button" value="결과확인" onclick="result(name,kor,eng,math)">
+	<input type="button" value="초기화하기">
+  </form>
+ </body>
+</html>

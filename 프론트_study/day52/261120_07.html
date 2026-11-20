@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function order(menu){
+	if(menu=="짜장면"){
+		window.alert("[주문내역]\n메뉴:짜장면\n가격:6000원\n주문감사합니다.")
+	}else if(menu=="짬뽕"){
+		window.alert("[주문내역]\n메뉴:짬뽕\n가격:8000원\n주문감사합니다.")
+	}else if(menu=="탕수육"){
+		window.alert("[주문내역]\n메뉴:탕수육\n가격:13000원\n주문감사합니다.")
+	}else if(menu=="팔보채"){
+		window.alert("[주문내역]\n메뉴:팔보채\n가격:15000원\n주문감사합니다.")
+    }
+  }
+  function result(){
+	
+  }
+  
+  </script>
+ </head>
+ <body>
+  <h3>중국집 ars 프로그램</h3>
+  <input type="button" value="짜장면" onclick="order('짜장면')">
+  <input type="button" value="짬뽕" onclick="order('짬뽕')">
+  <input type="button" value="탕수육" onclick="order('탕수육')">
+  <input type="button" value="팔보채" onclick="order('팔보채')">
+ </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function show(){
+	// 사용자값 회수하기
+	var mon = document.fm.month.value;
+	mon=parseInt(mon); /*파싱을 통해 숫자자료형으로 변경함*/
+	
+	switch(mon){
+	case 1:case 3:case 5:case 7:case 8:case 10: case 12:
+	var days = 31; break;
+	case 4:case 6:case 9:case 11: var days=30; break;
+	case 2:dayss=28;break;
+	default:days='잘못된 월을 입력받음.';
+	}
+	
+	
+	window.alert('해당월의 총일수:'+ days); /*문데이터는 문자열 자료형이라 mon+7은 연결 연산처리되서 77처럼됨*/
+  }
+  </script>
+ </head>
+ <body>
+  <h1>해당 월의 총일수 구하기</h1>
+  <form name="fm">
+	<label>월 입력:</label>
+	<input type="text" name="month">
+	<input type="button" value="일수구하기" onclick="show()">
+  </form>
+ </body>
+</html>
