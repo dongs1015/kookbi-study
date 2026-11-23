@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+ </head>
+ <body>
+  <select>
+	<script>
+	var now = new Date();
+	var year = now.getFullYear();
+	for(var i=1970; i<=2026; i++){
+	if(i == year){
+		document.write("<option value='"+i+"' selected>"+i+"</option>");
+	}else{
+		document.write("<option value='"+i+"'>"+i+"</option>");
+	}
+	}
+	</script>
+  </select>년
+  <select>
+	<script>
+	var now = new Date();
+	var month = now.getMonth()+1;
+		for(var i = 1; i<=12; i++){
+		if(i == month){
+			document.write('<option value='+i+' selected>'+i+'</option>');
+		}else{
+			document.write('<option value='+i+'>'+i+'</option>');
+		}
+		}
+	</script>
+  </select>월
+  <select>
+	<script>
+	var now = new Date();
+	var date = now.getDate();
+		for(var i = 1; i<=31; i++){
+		if(i == date){
+			document.write('<option value='+i+' selected>'+i+'</option>');
+		}else {
+			document.write('<option value='+i+'>'+i+'</option>');
+		}
+		}
+	</script>
+  </select>일
+ </body>
+</html>

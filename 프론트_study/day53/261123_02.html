@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+ </head>
+ <body>
+  <select name="year">
+   <script>
+   var thisYear = now.getFullYear();
+   for(var i=1970; i<=2026; i++){
+	document.write("<option value='"+i+"'>"+i+"</option>");
+   }
+   </script>
+  </select>년
+
+  <select name="month">
+   <script>
+   for(var i=1; i<=12; i++){
+	document.write("<option value='"+i+"'>"+i+"</option>");
+   }
+   </script>
+  </select>월
+
+  <select name="day">
+   <script>
+   for(var i=1; i<=31; i++){
+	document.write("<option value='"+i+"'>"+i+"</option>");
+   }
+   </script>
+  </select>일
+ </body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  /*
+  Data 클래스
+  
+  형식
+  var 변수 = new Data();
+  
+  1.getFullYear() :년도
+  2.getMonth(); : 월(0(1월)~11(12월))
+  3.getDate() : 날자
+  4.getDay(); : 요일
+  5.getHours() : 시
+  6.getMinutes() : 분
+  7.getSeconds : 초 
+  외워야함 날짜 관련
+  */
+  
+  var now = new Date();
+  //년 월 일 요일
+  var year=now.getFullYear();
+  var month=now.getMonth()+1;
+  var date=now.getDate();
+  var day=now.getDay();
+  
+  switch(day){
+	case 0:day='일';break;
+	case 1:day='월';break;
+	case 2:day='화';break;
+	case 3:day='수';break;
+	case 4:day='목';break;
+	case 5:day='금';break;
+	case 6:day='토';break;
+  }
+  
+  document.write('<h1>'+year+'년'+month+'월'+date+'일'+day+'요일</h1>');
+  </script>
+ </head>
+ <body>
+  
+ </body>
+</html>

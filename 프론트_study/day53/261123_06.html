@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function show(){
+	
+	var hobby = document.fm.hobby.value;
+	var sum ='';
+	for (var i=0;i<document.fm.hobby.length; i++){
+		if(document.fm.hobby[i].checked==true){
+			var hobby = document.fm.hobby[i].value;
+			switch(hobby){
+			case '1':point = '공부';break;
+			case '2':point = '게임'; break;
+			case '3':point = '운동'; break;
+			case '4':point = '잠자기'; break;
+			case '5':point = '독서'; break;
+			}
+		 sum += point +' ';
+		 }
+	}
+
+	
+	if(sum==''){
+		window.alert('선택한 취미가 없습니다.');
+	}else{
+		window.alert('선택한 취미는\n'+sum+'\n입니다.');
+	}
+  }
+  
+  function selectAll(){
+	  
+	for (var i=0; i<document.fm.hobby.length;i++ )
+	{
+		document.fm.hobby[i].checked=true;
+	}
+  }
+  
+  function unselectAll(){
+	  
+	for (var i=0; i<document.fm.hobby.length;i++ )
+	{
+		document.fm.hobby[i].checked=false;
+	}
+  }
+  
+  </script>
+ </head>
+ <body>
+  <h1>취미 선택 프로그램</h1>
+  <form name="fm">
+  <label>취미 : </label>
+  <input type="checkbox" name=hobby value="1">공부
+  <input type="checkbox" name=hobby value="2">게임
+  <input type="checkbox" name=hobby value="3">운동
+  <input type="checkbox" name=hobby value="4">잠자기
+  <input type="checkbox" name=hobby value="5">독서 <br>
+  <input type="button" value="모두 선택" onclick="selectAll();">
+  <input type="button" value="모두 해제" onclick="unselectAll();">
+  <input type="button" value="선택 확인" onclick="show();">
+  </form>
+ </body>
+</html>
+
+	<!--for (var i=0;i<document.fm.hobby.length; i++){
+		if(document.fm.hobby[i].checked==true){
+			hobby = document.fm.hobby[i].value+' ';
+	}
+	}
+	window.alert('선택한 취미는\n'+sum+'\n입니다.') value값을 한글로 바꿨을때
+			-->
