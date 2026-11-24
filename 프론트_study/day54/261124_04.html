@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <style>
+  div{
+	font-size:20px;
+	border:3px;
+	color:darkblue;
+	width:350px;
+  }
+  </style>
+  <script>
+  function showtime(){
+	
+	var now = new Date();
+	var h = now.getHours();
+	var m = now.getMinutes();
+	var s = now.getSeconds();
+	
+	var realtime = document.all.realtime;
+	//document.getElementById('realtime');
+	
+	realtime.innerHTML = h+'시 '+m+'분'+s+'초'; // 태그에 값넣기
+	
+	window.setTimeout('showtime()', 1000);
+	
+  }
+  </script>
+ </head>
+ <body onload="showtime();">
+  <div id='realtime'>
+  </div>
+ </body>
+</html>

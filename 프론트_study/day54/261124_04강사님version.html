@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  
+  <script>
+    function timeDisplay(){
+            var now = new Date();
+            var h = now.getHours();
+            var m = now.getMinutes();
+            var s = now.getSeconds();
+            
+            var str = h+'시 '+m+'분 '+s+'초';
+            
+            document.all.timer1.innerHTML=str;
+            document.fm.timer2.value=str;
+            
+            window.setTimeout('timeDisplay()',1000);
+        }
+  </script>
+  
+ </head>
+ <body onload = "timeDisplay()">
+  <div id = "timer1" style = "border:3px double darkblue;font-size:30px;width:350px;">
+  test
+  </div>
+  <form name = "fm">
+  <label>현재시간:</label>
+  <input type = "text" name ="timer2">
+  </form>
+ </body>
+</html>

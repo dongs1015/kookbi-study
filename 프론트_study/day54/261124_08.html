@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function show(){
+	var site=document.fm.site.value;
+	/*
+	location 객체
+	속성 href
+	*/
+	location.href=site; // 이동기능
+	//alert(site);
+  }
+  </script>
+ </head>
+ <body>
+  <h1>페이지 이동 테스트</h1>
+  <form name="fm">
+  <label>사이트:</label>
+  <input type="radio" name="site" value="http://naver.com">네이버
+  <input type="radio" name="site" value="http://daum.net">다음
+  <input type="radio" name="site" value="http://nate.com">네이트
+  <input type="button" value="이동" onclick="show()">
+  </form>
+ </body>
+</html>

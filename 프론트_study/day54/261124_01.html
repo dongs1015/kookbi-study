@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  /*
+  배열 형식
+  var 배열변수=new Array(크기);
+  배열요소
+  변수[인덱스]
+  배열길이
+  변수.length
+  */
+  
+  var colors=new Array(6);
+  colors[0]='red';
+  colors[1]='blue';
+  colors[2]='yellow';
+  colors[3]='orange';
+  colors[4]='green';
+  colors[5]='darkblue';
+  colors[6]='violet';
+  
+  for(var i=0; i<colors.length;i++){
+	document.write('<h1 style="color:'+colors[i]+';">제가 좋아하는 색상은 '+colors[i]+'입니다.</h1>');
+  }
+  
+  var now =new Date();
+  var y = now.getFullYear();
+  var m = now.getMonth()+1;
+  var d = now.getDate();
+  var w = now.getDay();
+  
+  var week=new Array(7);
+  week[0] = '일';
+  week[1] = '월';
+  week[2] = '화';
+  week[3] = '수';
+  week[4] = '목';
+  week[5] = '금';
+  week[6] = '토';
+  
+  document.write('<h1>'+y+'년'+m+'월'+d+'일'+week[w]+'요일</h1>');
+  </script>
+ </head>
+ <body>
+  
+ </body>
+</html>

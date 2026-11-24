@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <style>
+  div{
+	font-size:20px;
+	border:3px double darkblue;
+	color:blue;
+	width:450px;
+  }
+  </style>
+  <script>
+  function randomNotice(){
+	
+	var msg = new Array(5);
+	msg[0] ='지각을 하지맙시다.';
+	msg[1] ='결석을 하지맙시다.';
+	msg[2] ='건강관리 유의합시다.';
+	msg[3] ='복습을 철저히 합시다.';
+	msg[4] ='옷을 따뜻하게 입읍시다.';
+	
+	var num = Math.floor(Math.random()*5);
+	
+	var noti=document.all.notice; // 화면에있는 모든구성중 notice를 가져옴
+	//document.getElementById('notice'); 같은코드 같은 역할 
+	/*
+	1.innerText
+	2.innerHTML
+	*/
+	noti.innerHTML=msg[num];
+	
+	window.setTimeout('randomNotice()'); //정해진 시간이 지난 뒤에 함수를 한번 실행시켜줌
+  }
+  </script>
+ </head>
+ <body onload="randomNotice()">
+  <div id="notice">
+  test
+  </div>
+ </body>
+</html>

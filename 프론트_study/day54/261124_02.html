@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function randomNotice(){
+	
+	var msg=new Array(5);
+	msg[0]='지각을 하지 맙시다.';
+	msg[1]='결석을 하지 맙시다.';
+	msg[2]='건강관리 유의합시다.';
+	msg[3]='복습을 반복합시다.';
+	msg[4]='옷을 다뜻하게 입읍시다';
+	
+	/*
+	Math클래스 : 수학과 관련되어있는 기능의 묶음 객체
+	//java :(int)(Math.random()*범위);
+	1.Math.random() : 0.0~1.0
+	2.Math.floor(실수) : 현재 실수보다 가장 가까운 작은 정수를 반환
+	3.Math.ceil(실수) : 현재 실수보다 가장 가까운 큰 정수를 반환
+	Math.floor(4.5) => 4
+	Math.ceil(4.5) => 5
+	Math.floor(-4.5) => -5
+	Math.ceil(-4.5) => -4
+	*/
+	
+	var num = Math.floor(Math.random()*5); /*형변환을 직접못하니 Math.floor나 ceil을 이요해 정수로변경*/
+	
+	document.write(msg[num]);
+	
+	window.setTimeout('randomNotice()',3000); /*div에서 호출하는게 아니라 script안에서 반복이라 div가 사라지고 헤드에서 반복*/
+	/*인라인 방식은 단점이 발*/
+  }
+  </script>
+ </head>
+ <body>
+  <div style="border:3px double darkblue; font-size:20px; width:550px;">
+	<script>
+	randomNotice();
+	</script>
+  </div>
+ </body>
+</html>

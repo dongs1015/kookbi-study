@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <style>
+  div{
+  border:3px double darkblue;
+  font-size:30px;
+  width:350px;
+  }
+  </style>
+  <script>
+  	var num = 0;
+  function shownotice(){
+	
+	var msg = new Array(17);
+	msg[0] = '지각,결석을 하지맙시다....';
+	msg[1] = '각,결석을 하지맙시다.... 지';
+	msg[2] = ',결석을 하지맙시다....지각';
+	msg[3] = '결석을 하지맙시다....지각,';
+	msg[4] = '석을 하지맙시다....지각,결';
+	msg[5] = '을 하지맙시다....지각,결석;';
+	msg[6] = ' 하지맙시다....지각,결석을';
+	msg[7] = '하지맙시다....지각,결석을 ';
+	msg[8] = '지맙시다....지각,결석을 하';
+	msg[9] = '맙시다....지각,결석을 하지';
+	msg[10] = '시다....지각,결석을 하지맙';
+	msg[11] = '다....지각,결석을 하지맙시';
+	msg[12] = '....지각,결석을 하지맙시다';
+	msg[13] = '...지각,결석을 하지맙시다.';
+	msg[14] = '..지각,결석을 하지맙시다..';
+	msg[15] = '.지각,결석을 하지맙시다...';
+	
+	
+	var noti = document.all.notice;
+	noti.innerHTML=msg[num];
+	// document.fm.notice.value = msg[num];
+	num++;
+	if(num > 15){
+	num = 0;
+	}
+	
+	window.setTimeout('shownotice()', 1000);
+	
+	
+  }
+  </script>
+ </head>
+ <body onload="shownotice()">
+  <div id="notice">
+  </div>
+  <!--<form name="fm">
+  <input type="text" name="notice" size="30"></form> 텍스트필드로 바꿀때-->
+ </body>
+</html>

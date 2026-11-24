@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function show(){
+	//1.방법
+	//var site=document.fm.site.value;
+	//location.href=site;
+  
+	//2.방법
+	var i =document.fm.site.selectedIndex; //선택된 인덱스 출력
+	var url=document.fm.site.options[i].value; // 해당 url 출력
+	
+	location.href=url;
+  }
+  </script>
+ </head>
+ <body>
+  <h1>사이트 이동</h1>
+  <form name="fm">
+	<label>이동할 사이트 : </label>
+	<select name="site" onchange="show()">
+	<option value="">------------</option>
+	<option value="http://naver.com">네이버</option>
+	<option value="http://daum.net">다음</option>
+	<option value="http://nate.com">네이트</option>
+  </form>
+ </body>
+</html>

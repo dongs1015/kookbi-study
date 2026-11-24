@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+	function show(e){
+		if(document.fm.name.value==''){
+			window.alert('이름을 입력하지 않았습니다.');
+			//return false;  방법1 이벤트 핸들러에게 펄스값을줌으로써 멈춤
+			e.preventDefault();  //방법2 이벤트를 호출함으로써 멈춤
+		}
+
+	}
+	function show2(e){
+		if(!(e.keyCode>=48&&e.keyCode<=57)){
+			e.preventDefault();
+		}
+	}
+	function show3(e){
+		if(document.fm.jumin1,length==6){
+			document.fm.jumin2.focus();
+		}
+	}
+  </script>
+ </head>
+ <body>
+ <h1>다양한 이벤트 처리</h1>
+  <!--<form name="fm" action="http://google.com" onsubmit="return show()">-->
+  <form name="fm" action="http://google.com" onsubmit="show(event)">
+  <ul>
+	<li><label>이름</label>
+		<input type="text" name="name">
+	</li>
+	<li>
+		<label>나이</label>
+		<input type="text" name="age" onkeydown="show2(event)">
+	</li>
+	<li>
+		<label>주민등록번호</label>
+		<input type="text" name="jumin1" onkeyup="show3(event)" >-
+		<input type="text" name="jumin2">
+	</li>
+  </ul>
+  <input type="submit" value="데이터 넘기기">
+  <input type="reset" value="초기화">
+  </form>
+ </body>
+</html>
