@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+	function show(){
+		window.alert('이벤트 적용 첫번째 방법!');
+	}
+  </script>
+ </head>
+ <body>
+  <h1>이벤트 적용방법 3가지</h1>
+  <input type="button" value="test1" onclick="show()">
+  <input type="button" value="test2" id="bt2"> <!--2. 이벤트 소스가 만들어진후 이벤트 밑에서 연결작업이 일어남 -->
+  <input type="button" value="test3" id="bt3">
+ </body>
+ <script>
+ var vt2=document.all.bt2;
+ bt2.onclick=function(){
+	window.alert('이벤트 적용방법 2번째 이벤트 핸들러 오버라이딩!');
+ };
+ 
+ var bt3=document.all.bt3;
+ //bt3.addActionListener(this);
+ bt3.addEventListener('click',function(){window.alert('이벤트 적용방법 3번째')}); //기능이 들어감 , 뒤에
+ 
+ </script>
+</html>

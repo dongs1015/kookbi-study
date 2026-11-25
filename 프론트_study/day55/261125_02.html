@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  var size='';
+  var color='';
+  function showsize(){
+	size = document.fm.size.value;
+	document.fm.selsize.value= size;
+  }
+  function showcolor(){
+	color = document.fm.color.value;
+	document.fm.selcolor.value= color;
+  }
+  function showinfo(){
+	window.alert('선택한 사이즈:'+size+'\n선택한 색상: '+color);
+	
+  }
+  </script>
+ </head>
+ <body>
+ <h1>사용자 상품 선택 확인</h1>
+  <form name="fm">
+  <label>사이즈 : </label>
+  <select name="size" size="1" onchange="showsize()">
+  <option value="--">---</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+  </select><br>
+  <label>색상 : </label>
+  <select name="color" size="1" onchange="showcolor()">
+  <option value="--">---</option>
+  <option value="red">red</option>
+  <option value="white">white</option>
+  <option value="blue">blue</option>
+  <option value="black">black</option>
+  </select><br><br>
+  <label>선택한 사이즈 : </label>
+  <input type="text" name="selsize"><br>
+  <label>선택한 색상 : </label>
+  <input type="text" name="selcolor"><br><br>
+  <input type="button" name="selecet info" value="선택정보확인" onclick="showinfo()">
+  
+  </form>
+ </body>
+</html>

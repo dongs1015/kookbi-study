@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function letter(){
+	var tx = document.fm.box.value.length;
+	document.fm.ch.value= tx;
+  }
+  </script>
+ </head>
+ <body>
+  <form name="fm">
+  <label>자기소개를 입력하세요 (최대50자)</label><br>
+  <textarea name="box" maxlength="50" 
+  style="width:200px; height:200px; font=size:10px;" onkeyup="letter()" >
+  </textarea><br>
+  <label>현재글자수 :</label>
+  <input type ="text" name="ch">
+  </form>
+ </body>
+</html>

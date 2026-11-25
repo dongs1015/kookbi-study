@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function countText(){
+	 //1. 사용자가 입력한 값 가져오기
+	var areaTag = document.fm.content;
+	var txt=areaTag.value;
+	
+	//2. 글자수 세기
+	var len=txt.length;
+	
+	//4.100자가 넘어가면 경고하기
+	if(len>50){
+		alert('50자까지만 입력할 수 있습니다.');
+		areaTag.value=txt.substring(0,50);
+		len=50;
+	}
+	
+	//3. 글자수 표현하기
+	document.all.cnt.innerHTML=len;
+  }
+  </script>
+ </head>
+ <body>
+   <form name="fm">
+  <label>자기소개를 입력하세요(최대100자)</label><br>
+  <textarea name="content"maxlength="50" rows="5" cols="40" onkeyup="countText();" >
+  </textarea><br>
+  현재글자수 :<span id="cnt">0</span>/50자
+  </form>
+ </body>
+</html>

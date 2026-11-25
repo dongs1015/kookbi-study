@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function show(obj, obj2){
+	var selectValue=obj.value;
+	obj2.value=selectValue;
+  }
+
+  function showinfo(){
+	var sizeValue=document.fm.selectSize.value;
+	var colorValue=document.fm.selectColor.value;
+	
+	window.alert('당신이 선택한 상품은\n 사이즈 : '+sizeValue+'\n 색상 : '+colorValue);
+	
+  }
+  </script>
+ </head>
+ <body>
+   <h1>사용자 상품 선택 확인</h1>
+  <form name="fm">
+  <label>사이즈 : </label>
+  <select name="size" size="1" onchange="show(this, document.fm.selectSize)">
+  <option value="--">---</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+  </select><br>
+  <label>색상 : </label>
+  <select name="color" size="1" onchange="show(this, document.fm.selectColor)">
+  <option value="--">---</option>
+  <option value="red">red</option>
+  <option value="white">white</option>
+  <option value="blue">blue</option>
+  <option value="black">black</option>
+  </select><br><br>
+  <label>선택한 사이즈 : </label>
+  <input type="text" name="selectSize"><br>
+  <label>선택한 색상 : </label>
+  <input type="text" name="selectColor"><br><br>
+  <input type="button" name="selecet info" value="선택정보확인" onclick="showinfo()">
+  </form>
+ </body>
+</html>

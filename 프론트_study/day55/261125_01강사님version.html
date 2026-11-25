@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+		function show(){
+			var filname=document.fm.photo.value;
+			var filetype=filname.substring(filname.lastIndexOf('.'));
+			
+			
+			if(!(filetype =='.jpg' || filetype=='.JPG')){
+				window.alert('jpg의외의 파일은 안됩니다!');
+				document.fm.photo.value='';
+			}
+		}
+	</script>
+ </head>
+ <body>
+    <form name="fm">
+  <label>이름 : </label>
+  <input type="text" name="name"><br>
+  <label>나이 : </label>
+  <input type="text" name="age"><br>
+  <label>사진 : ------</label>
+  <input type="file" name="photo" onchange="show()"><br>
+  <input type="button" value="확인">
+  <input type="button" value="초기화">
+  </form>
+ </body>
+</html>

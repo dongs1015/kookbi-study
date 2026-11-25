@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function show(){
+	var kind = document.fm.snak.value;
+	
+	if(kind=="빼빼로"){
+		document.fm.type.innerHTML='<option value="기본빼빼로">기본빼빼로</option>'
+		+'<option value="아몬드빼빼로">아몬드빼빼로</option>'
+		+'<option value="딸기빼빼로">딸기빼빼로</option>';
+	}else if(kind=="포테토칩"){
+		document.fm.type.innerHTML='<option value="오리지널맛">오리지널맛</option>'
+		+'<option value="교촌치킨맛">교촌치킨맛</option>'
+		+'<option value="어니언맛">어니언맛</option>';
+	}else if(kind=="제로아이스크림"){
+		document.fm.type.innerHTML='<option value="제로수박바">제로수박바</option>'
+		+'<option value="제로죠스바">제로죠스바</option>'
+		+'<option value="제로더위사냥">제로더위사냥</option>';
+	}
+  }
+  </script>
+ </head>
+ <body>
+ <h1>주전부리 선택하기</h1>
+  <form name="fm">
+  선택1
+  <select name="snak" size="1" onchange="show()">
+	<option value="---">---</option>
+	<option value="빼빼로">빼빼로</option>
+	<option value="포테토칩">포테토칩</option>
+	<option value="제로아이스크림">제로아이스크림</option>
+  </select><br>
+  선택2<select name="type" size="1">
+  
+  </select>
+  </form>
+ </body>
+</html>

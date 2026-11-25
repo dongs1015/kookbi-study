@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script>
+  function show(){
+	var num1 = document.fm.sel1.value;
+	
+	var arr1 = new Array(3);
+	arr1[0] ='일반빼빼로';
+	arr1[1] ='아몬드빼빼로';
+	arr1[2] ='딸기빼빼로';
+	
+	var arr2=['오리지널맛','교촌치킨맛','어니언맛'];
+	var arr3=['제로수박바','제로조스바','저당더위사냥'];
+	
+	switch(num1){
+		case '1':var temp=arr1;break;
+		case '2':var temp=arr2;break;
+		case '3':var temp=arr3;break;
+	}
+	
+	var str='';
+	for(var i=0; i<temp.length;i++){
+		str+='<option value="'+temp[i]+'">'+temp[i]+'</option>';
+	}
+	document.all.sel2.innerHTML=str;
+	}
+  </script>
+ </head>
+ <body>
+  <h1>주전부리 선택하기</h1>
+  <form name="fm">
+  <label>선택1 : </label>
+  <select name="sel1" onchange="show()">
+	<option value="">---</option>
+	<option value="1">빼빼로</option>
+	<option value="2">포테토칩</option>
+	<option value="3">제로아이스크림</option>
+  </select><br>
+  <label>선택2 : </label>
+  <select name="sel2" id="sel2">
+	<option value="">-----</option>
+  </select>
+  </form>
+ </body>
+</html>
