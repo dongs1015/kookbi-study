@@ -1,0 +1,378 @@
+@charset "UTF-8";
+
+/* =========================================================
+   굿즈 메인(gd_main.jsp) 전용 스타일
+   - 모든 규칙을 .gd-main 안에만 적용 → 헤더(gd_header.jsp)는 영향 없음
+   ========================================================= */
+
+/* ===== 공통 ===== */
+body {
+	margin: 0;
+	background: #f5f5f5;
+	font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+	color: #222;
+}
+.gd-main {
+	max-width: 1080px;          /* 화면 가운데 고정 폭 */
+	margin: 24px auto 60px;
+	padding: 0 16px;
+	box-sizing: border-box;
+}
+.gd-main * {
+	box-sizing: border-box;
+}
+.gd-main a {
+	text-decoration: none;
+	color: inherit;
+}
+.gd-main img {
+	display: block;
+	max-width: 100%;
+}
+.gd-main section {
+	margin-bottom: 24px;        /* 섹션 사이 간격 */
+}
+.gd-main h2,
+.gd-main p {
+	margin: 0;
+}
+
+/* 흰 상자 (Now, Best, Notice 공통) */
+.gd-box {
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+	padding: 20px 16px;
+}
+
+
+/* ===== ① 광고 배너 ===== */
+.gd-banner-wrap {
+	position: relative;         /* 화살표 버튼을 배너 위에 얹는 기준점 */
+}
+.gd-banner {
+	display: none;              /* 기본은 숨김 → on 붙은 배너 1장만 보임 */
+	position: relative;
+	height: 360px;
+	border-radius: 16px;
+	overflow: hidden;           /* 이미지 모서리도 둥글게 */
+	background: #ddd;           /* 이미지 없을 때 자리 표시 */
+}
+.gd-banner.on {
+	display: block;             /* 지금 보여줄 배너 */
+}
+
+/* 좌우 화살표 버튼 */
+.gd-banner-prev,
+.gd-banner-next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);   /* 버튼 정가운데를 배너 세로 가운데에 맞춤 */
+	z-index: 1;                    /* 배너 이미지보다 위에 */
+	width: 44px;
+	height: 44px;
+	border: none;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.8);
+	font-size: 26px;
+	line-height: 1;
+	color: #222;
+	cursor: pointer;
+}
+.gd-banner-prev {
+	left: 16px;
+}
+.gd-banner-next {
+	right: 16px;
+}
+.gd-banner-prev:hover,
+.gd-banner-next:hover {
+	background: #fff;
+}
+.gd-banner img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;          /* 비율 유지하며 꽉 채움 */
+}
+.gd-banner-text {
+	position: absolute;         /* 이미지 위에 글자 얹기 */
+	left: 32px;
+	bottom: 32px;
+	color: #fff;
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.gd-banner-text h2 {
+	font-size: 28px;
+	margin-bottom: 8px;
+}
+.gd-banner-text p {
+	font-size: 15px;
+}
+
+
+/* ===== ② 아티스트 목록 + 검색 (Best와 같은 상자 구조) ===== */
+.gd-artist-title {
+	font-size: 20px;
+	margin-bottom: 16px;
+}
+.gd-artist-list {
+	display: flex;
+	gap: 20px;
+	overflow-x: auto;           /* 아티스트가 많으면 가로 스크롤 */
+	padding: 4px 0;
+}
+.gd-artist-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+	font-size: 13px;
+}
+.gd-artist-item img {
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;         /* 동그란 아이콘 */
+	object-fit: cover;
+	background: #fff;
+	border: 1px solid #e5e5e5;
+}
+.gd-artist-item:hover img {
+	border-color: #222;
+}
+.gd-artist-search {            /* Best 더보기와 같은 전체 폭 버튼 */
+	display: block;
+	width: 100%;                /* button은 글자 폭만큼만 → 전체 폭으로 */
+	margin-top: 24px;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	background: #fff;           /* button 기본 회색 배경 제거 */
+	text-align: center;
+	font-size: 14px;
+	font-family: inherit;       /* button은 글꼴을 물려받지 않음 */
+	color: inherit;
+	cursor: pointer;
+}
+.gd-artist-search:hover {
+	border-color: #222;
+}
+
+
+/* ===== ③ Now (아티스트 굿즈) ===== */
+.gd-now {
+	padding: 0 0 20px;
+	overflow: hidden;
+}
+.gd-now-title {
+	padding: 16px;
+	background: linear-gradient(90deg, #999, #666 40%, #bbb);   /* 나중에 아티스트 이미지로 교체 */
+	color: #fff;
+	margin-bottom: 16px;
+}
+.gd-now-title span {
+	display: inline-block;
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.3);
+	font-size: 11px;
+	font-weight: 700;
+	margin-bottom: 6px;
+}
+.gd-now-title a {
+	display: block;
+	font-size: 24px;
+	font-weight: 800;
+}
+.gd-now .gd-list {
+	padding: 0 16px;
+}
+
+
+/* ===== 굿즈 카드 (Now, Best 공통) ===== */
+.gd-list {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);   /* 한 줄에 4개 */
+	gap: 24px 12px;
+}
+.gd-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.gd-item img {
+	width: 100%;
+	aspect-ratio: 1 / 1;        /* 정사각형 */
+	object-fit: contain;
+	background: #f5f5f5;
+	border-radius: 8px;
+	margin-bottom: 8px;
+}
+.gd_name {
+	font-size: 13px;
+	line-height: 1.4;
+	display: -webkit-box;       /* 상품명 2줄까지만 */
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.gd_value {
+	font-size: 16px;
+	font-weight: 700;
+}
+.gd_value::before {
+	content: "KRW ";            /* 가격 앞 작은 KRW */
+	font-size: 10px;
+	font-weight: 400;
+}
+.gd_tax {
+	font-size: 12px;
+	color: #888;
+}
+.gd_tag_name {
+	align-self: flex-start;     /* 글자 길이만큼만 */
+	margin-top: 4px;
+	padding: 2px 6px;
+	border: 1px solid #7aa7ff;
+	border-radius: 4px;
+	color: #3b6fe0;
+	font-size: 11px;
+}
+
+/* 페이지 넘기기 */
+.gd-paging {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+	margin-top: 24px;
+	font-size: 13px;
+	color: #999;
+}
+.gd-paging b {
+	color: #222;
+}
+.gd-paging button {
+	width: 36px;
+	height: 36px;
+	border: 1px solid #ddd;
+	border-radius: 50%;
+	background: #fff;
+	font-size: 18px;
+	cursor: pointer;
+}
+.gd-paging button:hover {
+	border-color: #222;
+}
+
+
+/* ===== ④ Best ===== */
+.gd-best-title {
+	font-size: 20px;
+	margin-bottom: 16px;
+}
+.gd-best-tabs {
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;           /* 탭이 많으면 가로 스크롤 */
+	margin-bottom: 20px;
+	padding-bottom: 4px;
+}
+.gd-tab {
+	flex-shrink: 0;
+	padding: 8px 16px;
+	border: 1px solid #ddd;
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 600;
+}
+.gd-tab.on {                    /* 선택된 탭 */
+	background: #111;
+	border-color: #111;
+	color: #fff;
+}
+.gd-best-more {
+	display: block;
+	margin-top: 28px;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	text-align: center;
+	font-size: 14px;
+}
+.gd-best-more:hover {
+	border-color: #222;
+}
+
+
+/* ===== ⑤ Notice ===== */
+.gd-notice-head {
+	display: flex;
+	justify-content: space-between;   /* 제목 ↔ 더보기 */
+	align-items: center;
+	margin-bottom: 12px;
+}
+.gd-notice-title {
+	font-size: 20px;
+}
+.gd-notice-more {
+	font-size: 13px;
+	color: #666;
+}
+.gd-notice-list {
+	display: flex;
+	gap: 10px;                  /* 카드 2개 가로 배치 */
+}
+.gd-notice-item {
+	flex: 1;
+	min-height: 100px;
+	padding: 12px;
+	border: 1px solid #e5e5e5;
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+}
+.gd-notice-tag {
+	padding: 1px 5px;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	font-size: 10px;
+	color: #666;
+}
+.gd-notice-subject {
+	font-size: 14px;
+}
+.gd-new {                       /* 새 공지 N 뱃지 */
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #ff4d5e;
+	color: #fff;
+	font-size: 9px;
+	font-weight: 700;
+	vertical-align: middle;
+}
+.gd-notice-date {
+	font-size: 13px;
+	color: #888;
+}
+.gd-notice-dots {
+	display: flex;
+	justify-content: center;
+	gap: 6px;
+	margin-top: 16px;
+}
+.gd-notice-dots span {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #ddd;
+}
+.gd-notice-dots span.on {
+	background: #222;
+}
